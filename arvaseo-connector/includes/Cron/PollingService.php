@@ -11,6 +11,7 @@ use ArvaSEO\Connector\Api\ApiClient;
 use ArvaSEO\Connector\Auth\AuthService;
 use ArvaSEO\Connector\Auth\TokenStore;
 use ArvaSEO\Connector\Content\ContentDeliveryService;
+use ArvaSEO\Connector\Content\PictureDescriptions;
 use ArvaSEO\Connector\Content\SeoUpdateService;
 use ArvaSEO\Connector\Logging\AuditLogger;
 use ArvaSEO\Connector\Settings;
@@ -31,7 +32,7 @@ final class PollingService {
 	/**
 	 * One poll.
 	 *
-	 * @return array{status: string, deliveries?: int, seo_updates?: int}
+	 * @return array{status: string, deliveries?: int, seo_updates?: int, pictures?: int}
 	 */
 	public static function poll(): array {
 		if ( ! TokenStore::is_connected() ) {
@@ -47,7 +48,7 @@ final class PollingService {
 	/**
 	 * The work, under the lock.
 	 *
-	 * @return array{status: string, deliveries?: int, seo_updates?: int}
+	 * @return array{status: string, deliveries?: int, seo_updates?: int, pictures?: int}
 	 */
 	public static function run(): array {
 		$client = ApiClient::instance();
@@ -115,17 +116,26 @@ final class PollingService {
 				return array( 'status' => 'failed' );
 			}
 		}
+		// Picture descriptions approved in Arva SEO (2.20.0): setting them needs the administrator's switch, undoing them never does.
+		$pictures = 0;
+		if ( $publishing && TokenStore::has_scope( 'content-delivery:read' ) && TokenStore::has_scope( 'content-status:write' ) ) {
+			$pictures = PictureDescriptions::poll();
+			// Links inside page text and business details for Google approved in Arva SEO (2.20.0): each needs its own switch, undoing never does.
+			$pictures += \ArvaSEO\Connector\Content\PageLinks::poll();
+			$pictures += \ArvaSEO\Connector\Seo\BusinessMarkup::poll();
+		}
 		// PageSpeed fixes switched in Arva SEO, when an administrator allows it (1.7.0).
 		$switched = \ArvaSEO\Connector\Speed\RemoteFixes::poll();
 		$acks     = ContentDeliveryService::flush_outbox() + SeoUpdateService::flush_outbox() + $switched;
 		SyncState::success( 'poll', array( 'deliveries' => $processed ) );
-		if ( $processed > 0 || $seo > 0 || $acks > 0 ) {
+		if ( $processed > 0 || $seo > 0 || $acks > 0 || $pictures > 0 ) {
 			AuditLogger::info(
 				'poll.completed',
 				__( 'Checked Arva SEO for content.', 'arvaseo-connector' ),
 				array(
 					'count'       => $processed,
 					'seo_updates' => $seo,
+					'pictures'    => $pictures,
 				)
 			);
 		}
@@ -133,6 +143,7 @@ final class PollingService {
 			'status'      => 'ok',
 			'deliveries'  => $processed,
 			'seo_updates' => $seo,
+			'pictures'    => $pictures,
 		);
 	}
 }

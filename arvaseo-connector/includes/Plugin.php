@@ -55,6 +55,8 @@ final class Plugin {
 		}
 		\ArvaSEO\Connector\Maintenance\DatabaseCleanup::init();
 		\ArvaSEO\Connector\Speed\Runtime::init();
+		\ArvaSEO\Connector\Content\PictureDescriptions::init();
+		\ArvaSEO\Connector\Seo\BusinessMarkup::init();
 		\ArvaSEO\Connector\Security\Scanner::init();
 		\ArvaSEO\Connector\Security\Report::init();
 		\ArvaSEO\Connector\Security\DeepScan::init();

@@ -78,6 +78,11 @@ final class SiteRegistrationService {
 				'allowed_post_types' => array_values( $settings['allowed_post_types'] ),
 			),
 			'seo'                => self::seo(),
+			// 2.20.0: an administrator lets Arva SEO set picture descriptions (alt text).
+			'picture_updates'    => (bool) Settings::get( 'picture_updates' ),
+			// 2.20.0: an administrator lets Arva SEO add approved links inside page text, and business details for Google.
+			'link_updates'       => (bool) Settings::get( 'link_updates' ),
+			'business_markup'    => (bool) Settings::get( 'business_markup' ),
 			// The Connector's own PageSpeed fixes and their state (1.3.0+).
 			'speed_fixes'        => \ArvaSEO\Connector\Speed\Fixes::for_registration(),
 			// 1.7.0: an administrator lets Arva SEO switch the fixes.

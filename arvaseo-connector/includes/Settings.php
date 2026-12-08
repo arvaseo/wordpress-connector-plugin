@@ -43,6 +43,10 @@ final class Settings {
 			'seo_plugin'               => 'auto',
 			'seo_drafts'               => false,
 			'seo_updates'              => false,
+			'picture_updates'          => false,
+			'link_updates'             => false,
+			'business_markup'          => false,
+			'business_markup_force'    => false,
 			'health_frequency'         => 'daily',
 			'security_weekly'          => true,
 			'one_click_login'          => false,
@@ -102,6 +106,10 @@ final class Settings {
 		$clean['seo_plugin']               = in_array( $input['seo_plugin'] ?? '', self::SEO_PLUGINS, true ) ? $input['seo_plugin'] : 'auto';
 		$clean['seo_drafts']               = ! empty( $input['seo_drafts'] );
 		$clean['seo_updates']              = ! empty( $input['seo_updates'] );
+		$clean['picture_updates']          = ! empty( $input['picture_updates'] );
+		$clean['link_updates']             = ! empty( $input['link_updates'] );
+		$clean['business_markup']          = ! empty( $input['business_markup'] );
+		$clean['business_markup_force']    = $clean['business_markup'] && ! empty( $input['business_markup_force'] );
 		$clean['security_weekly']          = ! empty( $input['security_weekly'] );
 		$clean['one_click_login']          = ! empty( $input['one_click_login'] );
 		$clean['dashboard_widget']         = ! empty( $input['dashboard_widget'] );
@@ -146,6 +154,34 @@ final class Settings {
 				array(
 					'allowed'    => $clean['seo_updates'],
 					'seo_plugin' => $clean['seo_plugin'],
+				)
+			);
+		}
+		if ( $clean['picture_updates'] !== $old['picture_updates'] ) {
+			// Arva SEO learns whether it may set picture descriptions on the next registration.
+			wp_schedule_single_event( time(), 'arvaseo_connector_register' );
+			Logging\AuditLogger::info(
+				'settings.picture_updates_changed',
+				$clean['picture_updates'] ? __( 'Arva SEO may now set picture descriptions (alt text).', 'arvaseo-connector' ) : __( 'Arva SEO may no longer set new picture descriptions (alt text).', 'arvaseo-connector' ),
+				array( 'allowed' => $clean['picture_updates'] )
+			);
+		}
+		if ( $clean['link_updates'] !== $old['link_updates'] ) {
+			wp_schedule_single_event( time(), 'arvaseo_connector_register' );
+			Logging\AuditLogger::info(
+				'settings.link_updates_changed',
+				$clean['link_updates'] ? __( 'Arva SEO may now add approved links between pages inside page text.', 'arvaseo-connector' ) : __( 'Arva SEO may no longer add new links between pages inside page text.', 'arvaseo-connector' ),
+				array( 'allowed' => $clean['link_updates'] )
+			);
+		}
+		if ( $clean['business_markup'] !== $old['business_markup'] || $clean['business_markup_force'] !== $old['business_markup_force'] ) {
+			wp_schedule_single_event( time(), 'arvaseo_connector_register' );
+			Logging\AuditLogger::info(
+				'settings.business_markup_changed',
+				$clean['business_markup'] ? __( 'Arva SEO may now add business details for Google to this site.', 'arvaseo-connector' ) : __( 'Arva SEO may no longer add new business details for Google.', 'arvaseo-connector' ),
+				array(
+					'allowed' => $clean['business_markup'],
+					'force'   => $clean['business_markup_force'],
 				)
 			);
 		}

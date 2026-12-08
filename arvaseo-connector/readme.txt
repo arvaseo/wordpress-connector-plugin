@@ -2,9 +2,9 @@
 Contributors: arvaseo, avdajay
 Tags: page cache, webp, malware scanner, core web vitals, seo
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 2.19.1
+Stable tag: 2.20.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -249,6 +249,9 @@ The plugin's admin pages use the Fraunces and Inter fonts, which come with the p
 
 == Upgrade Notice ==
 
+= 2.20.0 =
+New and off by default: Arva SEO can set picture descriptions, add approved links inside page text and add your business details for Google, each once you allow it in Settings, with undo. Nothing changes on your site until you do.
+
 = 2.19.1 =
 The Backups section now updates itself while a backup or restore runs, and shows a finished backup at once. Nothing is switched on, off or changed on your site by this update.
 
@@ -393,6 +396,13 @@ The plugin is now called Arva SEO – Speed Booster & SEO Connector, and Defer s
 New PageSpeed fixes, each off until you turn it on. Nothing changes on your site by updating.
 
 == Changelog ==
+
+= 2.20.0 =
+* New, off until you switch it on in Settings → Picture descriptions: Arva SEO can set the descriptions (alt text) of your pictures after a person approved them in Arva SEO, up to 20 pictures at a time. A picture in the Media Library gets its Alternative Text field filled in. A picture written straight into a page gets its description when the page is built, so nothing in your posts is rewritten. A description anyone wrote after Arva SEO looked at the picture is never replaced, and an empty description marks a picture as decoration.
+* Every change can be undone from Arva SEO: earlier Alternative Text is put back, except where someone changed it since. Undo works even if you switch the setting off.
+* New, off until you switch it on in Settings → Links between pages: Arva SEO can add links between your pages inside page text, up to 5 at a time, after a person approved each one in Arva SEO. A link is added around the exact words shown, in the sentence shown, the first time it appears. It is left out, and Arva SEO is told why, when the sentence has changed, the words are already a link, the page is built with a page builder (such as Elementor or Divi), is not published, or someone is editing it. WordPress keeps the earlier version of the page in its revisions, and every link can be undone from Arva SEO (undo only takes out a link it added, and only if the text around it is still as it was left).
+* New, off until you switch it on in Settings → Business details for Google: Arva SEO can add your business details (name, services, area, phone, address and opening hours, where you told Arva SEO them) to your pages as structured data (one JSON-LD script in the page head), after a person approved them in Arva SEO. Nothing in your posts changes. If Yoast Local SEO, Rank Math Local SEO, All in One SEO or SEOPress already adds your business details, nothing is added unless you tick “Add them even if my SEO plugin does”. It can be undone from Arva SEO.
+* Nothing is switched on, off or changed on your website by this update.
 
 = 2.19.1 =
 * In Settings → Backups, a finished backup or restore now shows in the list straight away. Before, the list could stay out of date for up to 10 minutes and disagree with the line above it (“The last backup finished…”).

@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Arva SEO – Speed Booster & Security Scanner 2.19.1\n"
+"Project-Id-Version: Arva SEO – Speed Booster & Security Scanner 2.20.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/arvaseo-connector\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-19T15:59:30+00:00\n"
+"POT-Creation-Date: 2026-12-06T16:27:40+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: arvaseo-connector\n"
@@ -54,7 +54,7 @@ msgstr ""
 
 #: includes/Admin/AdminController.php:239
 #: includes/Admin/AdminController.php:1464
-#: includes/Admin/AdminController.php:1614
+#: includes/Admin/AdminController.php:1617
 #: includes/Admin/views/connection.php:211
 msgid "Speed"
 msgstr ""
@@ -96,7 +96,7 @@ msgid "Plugin list"
 msgstr ""
 
 #: includes/Admin/AdminController.php:247
-#: includes/Admin/views/settings.php:240
+#: includes/Admin/views/settings.php:244
 msgid "Diagnostics and data sharing"
 msgstr ""
 
@@ -140,7 +140,7 @@ msgstr ""
 #: includes/Admin/DashboardWidget.php:207
 #: includes/Admin/views/connection.php:76
 #: includes/Admin/views/connection.php:94
-#: includes/Admin/views/settings.php:278
+#: includes/Admin/views/settings.php:282
 msgid "Connect to Arva SEO"
 msgstr ""
 
@@ -435,7 +435,7 @@ msgid "Website recheck queued. Checks run in the background and can take a minut
 msgstr ""
 
 #: includes/Admin/AdminController.php:609
-#: includes/Cron/PollingService.php:125
+#: includes/Cron/PollingService.php:134
 msgid "Checked Arva SEO for content."
 msgstr ""
 
@@ -880,38 +880,50 @@ msgid "With this on, Arva SEO users can change the SEO title and meta descriptio
 msgstr ""
 
 #: includes/Admin/AdminController.php:1590
-msgid "Turn on Defer scripts for every visitor? It changes how scripts load, and some menus, sliders, forms, chat widgets or checkouts may stop working. If anything does, turn it off on this page or leave that script alone. Continue?"
+msgid "With this on, Arva SEO users can add links between your pages inside page text, after approving each one in Arva SEO. A link is only added around the exact words shown, never inside an existing link, and each change can be undone from Arva SEO. WordPress keeps the earlier version of the page in its revisions. Continue?"
 msgstr ""
 
 #: includes/Admin/AdminController.php:1591
-msgid "This changes how parts of your pages load for every visitor. Check your important pages afterwards, and turn it off here if anything looks wrong. Continue?"
+msgid "With this on, Arva SEO users can add your business details (name, services, area, phone, address, hours) to your pages for Google, after approving them in Arva SEO. It can be undone from Arva SEO. Continue?"
 msgstr ""
 
 #: includes/Admin/AdminController.php:1592
-msgid "Refresh optimized CSS while keeping existing files? Unchanged per-file results can be regenerated free once a week; other new renders may use one page optimization each. Old-format bulk results are downloaded again without a new render."
+msgid "With this on, Arva SEO users can set the descriptions (alt text) of the pictures on this site, after approving them in Arva SEO. A description anyone wrote since is never replaced, and each change can be undone from Arva SEO. Continue?"
 msgstr ""
 
 #: includes/Admin/AdminController.php:1593
-msgid "Remove the WebP copies of your existing images? Pages show the originals again; you can convert them again later."
+msgid "Turn on Defer scripts for every visitor? It changes how scripts load, and some menus, sliders, forms, chat widgets or checkouts may stop working. If anything does, turn it off on this page or leave that script alone. Continue?"
 msgstr ""
 
 #: includes/Admin/AdminController.php:1594
-msgid "Delete this redirect? Visitors who use the old address will see the missing page again."
+msgid "This changes how parts of your pages load for every visitor. Check your important pages afterwards, and turn it off here if anything looks wrong. Continue?"
 msgstr ""
 
 #: includes/Admin/AdminController.php:1595
-msgid "Empty the list of broken addresses? Redirects you made stay."
+msgid "Refresh optimized CSS while keeping existing files? Unchanged per-file results can be regenerated free once a week; other new renders may use one page optimization each. Old-format bulk results are downloaded again without a new render."
 msgstr ""
 
 #: includes/Admin/AdminController.php:1596
+msgid "Remove the WebP copies of your existing images? Pages show the originals again; you can convert them again later."
+msgstr ""
+
+#: includes/Admin/AdminController.php:1597
+msgid "Delete this redirect? Visitors who use the old address will see the missing page again."
+msgstr ""
+
+#: includes/Admin/AdminController.php:1598
+msgid "Empty the list of broken addresses? Redirects you made stay."
+msgstr ""
+
+#: includes/Admin/AdminController.php:1599
 msgid "Disconnect Cloudflare? Its token is removed from this site, and its copy of your pages is no longer cleared when something changes here."
 msgstr ""
 
-#: includes/Admin/AdminController.php:1656
+#: includes/Admin/AdminController.php:1659
 msgid "Never"
 msgstr ""
 
-#: includes/Admin/AdminController.php:1660
+#: includes/Admin/AdminController.php:1663
 #: includes/Admin/views/inventory.php:36
 #: includes/Admin/views/speed-pagespeed.php:115
 #: includes/Admin/views/speed.php:1363
@@ -919,12 +931,12 @@ msgid "Unknown"
 msgstr ""
 
 #. translators: 1: date and time, 2: relative time such as "5 mins".
-#: includes/Admin/AdminController.php:1663
+#: includes/Admin/AdminController.php:1666
 #, php-format
 msgid "%1$s (%2$s ago)"
 msgstr ""
 
-#: includes/Admin/AdminController.php:1674
+#: includes/Admin/AdminController.php:1677
 #: includes/Admin/ReviewPrompt.php:134
 #: includes/Seo/Actions.php:140
 #: includes/Speed/Exclusions.php:685
@@ -1208,7 +1220,7 @@ msgid "Every field, and what’s never sent"
 msgstr ""
 
 #: includes/Admin/views/connection.php:121
-#: includes/Admin/views/settings.php:212
+#: includes/Admin/views/settings.php:216
 msgid "Plugin and theme list"
 msgstr ""
 
@@ -1431,7 +1443,7 @@ msgstr ""
 
 #: includes/Admin/views/connection.php:299
 #: includes/Admin/views/settings.php:62
-#: includes/Admin/views/settings.php:249
+#: includes/Admin/views/settings.php:253
 msgid "Connection"
 msgstr ""
 
@@ -1448,12 +1460,12 @@ msgid "client: %s"
 msgstr ""
 
 #: includes/Admin/views/connection.php:315
-#: includes/Admin/views/settings.php:270
+#: includes/Admin/views/settings.php:274
 msgid "Test connection"
 msgstr ""
 
 #: includes/Admin/views/connection.php:316
-#: includes/Admin/views/settings.php:271
+#: includes/Admin/views/settings.php:275
 msgid "Disconnect"
 msgstr ""
 
@@ -1979,7 +1991,7 @@ msgid "No assessment yet"
 msgstr ""
 
 #: includes/Admin/views/health.php:42
-#: includes/Admin/views/settings.php:243
+#: includes/Admin/views/settings.php:247
 msgid "Open"
 msgstr ""
 
@@ -2318,7 +2330,7 @@ msgid "Not allowed: nothing is sent"
 msgstr ""
 
 #: includes/Admin/views/inventory.php:53
-#: includes/Admin/views/settings.php:228
+#: includes/Admin/views/settings.php:232
 msgid "Send it now"
 msgstr ""
 
@@ -2992,32 +3004,32 @@ msgid "SEO titles"
 msgstr ""
 
 #: includes/Admin/views/settings.php:56
-#: includes/Admin/views/settings.php:147
+#: includes/Admin/views/settings.php:151
 msgid "Log in from Arva SEO"
 msgstr ""
 
 #: includes/Admin/views/settings.php:57
-#: includes/Admin/views/settings.php:153
+#: includes/Admin/views/settings.php:157
 msgid "Dashboard box"
 msgstr ""
 
 #: includes/Admin/views/settings.php:58
-#: includes/Admin/views/settings.php:159
+#: includes/Admin/views/settings.php:163
 msgid "Backups"
 msgstr ""
 
 #: includes/Admin/views/settings.php:59
-#: includes/Admin/views/settings.php:166
+#: includes/Admin/views/settings.php:170
 msgid "Featured images"
 msgstr ""
 
 #: includes/Admin/views/settings.php:60
-#: includes/Admin/views/settings.php:177
+#: includes/Admin/views/settings.php:181
 msgid "Checks and records"
 msgstr ""
 
 #: includes/Admin/views/settings.php:61
-#: includes/Admin/views/settings.php:207
+#: includes/Admin/views/settings.php:211
 msgid "Data and privacy"
 msgstr ""
 
@@ -3070,12 +3082,12 @@ msgid "Off: only existing ones are used; others are skipped and reported."
 msgstr ""
 
 #: includes/Admin/views/settings.php:114
-#: includes/Admin/views/settings.php:143
-#: includes/Admin/views/settings.php:149
-#: includes/Admin/views/settings.php:155
-#: includes/Admin/views/settings.php:162
-#: includes/Admin/views/settings.php:173
-#: includes/Admin/views/settings.php:200
+#: includes/Admin/views/settings.php:147
+#: includes/Admin/views/settings.php:153
+#: includes/Admin/views/settings.php:159
+#: includes/Admin/views/settings.php:166
+#: includes/Admin/views/settings.php:177
+#: includes/Admin/views/settings.php:204
 msgid "Save settings"
 msgstr ""
 
@@ -3125,127 +3137,159 @@ msgstr ""
 msgid "Let Arva SEO update the SEO titles and meta descriptions of published posts, pages and products, and the homepage (not category, tag or other archive pages). Nothing else in the post changes. The previous title and description of each changed page are sent to Arva SEO, so every change can be undone from there."
 msgstr ""
 
-#: includes/Admin/views/settings.php:148
+#: includes/Admin/views/settings.php:143
+msgid "Picture descriptions"
+msgstr ""
+
+#: includes/Admin/views/settings.php:143
+msgid "Let Arva SEO set the descriptions (alt text) of pictures, after a person approved them in Arva SEO. A picture in the Media Library gets its Alternative Text field filled in when it has none or a poor one. Pictures written straight into a page get theirs when the page is built, so nothing in your pages is rewritten. A description anyone wrote since Arva SEO looked is never replaced. Every change can be undone from Arva SEO. Off until you switch it on."
+msgstr ""
+
+#: includes/Admin/views/settings.php:144
+msgid "Links between pages"
+msgstr ""
+
+#: includes/Admin/views/settings.php:144
+msgid "Let Arva SEO add links between your pages inside page text, after a person approved each one in Arva SEO. A link is added around the exact words shown, in the sentence shown, the first time it appears, and never inside an existing link. Pages built with a page builder (such as Elementor or Divi) are left alone. WordPress keeps the earlier version of the page in its revisions, and every link can be undone from Arva SEO. Off until you switch it on."
+msgstr ""
+
+#: includes/Admin/views/settings.php:145
+msgid "Business details for Google"
+msgstr ""
+
+#: includes/Admin/views/settings.php:145
+msgid "Let Arva SEO add your business details (name, services, area, phone, address and opening hours, where you told Arva SEO them) to your pages as structured data for Google, after a person approved them in Arva SEO. Nothing in your posts changes. If Yoast Local SEO, Rank Math Local SEO, All in One SEO or SEOPress already adds your business details, nothing is added. It can be undone from Arva SEO. Off until you switch it on."
+msgstr ""
+
+#: includes/Admin/views/settings.php:146
+msgid "Add them even if my SEO plugin does"
+msgstr ""
+
+#: includes/Admin/views/settings.php:146
+msgid "Only if you want Arva SEO’s business details on your pages as well as your SEO plugin’s. Two sets can disagree, so leave this off unless you know you need it."
+msgstr ""
+
+#: includes/Admin/views/settings.php:152
 msgid "Allow one-click login"
 msgstr ""
 
-#: includes/Admin/views/settings.php:148
+#: includes/Admin/views/settings.php:152
 msgid "Adds a “Log in to WordPress” button in Arva SEO. It logs in as the administrator who connected this site, and only for owners and admins of the Arva SEO workspace. Each login link works once and expires after a minute, Arva SEO never sees a WordPress password, and every login is listed in Activity. If that administrator is removed or stops being an administrator, the button stops working. Off until you switch it on."
 msgstr ""
 
-#: includes/Admin/views/settings.php:154
+#: includes/Admin/views/settings.php:158
 msgid "Show the Arva SEO box on the WordPress Dashboard"
 msgstr ""
 
-#: includes/Admin/views/settings.php:154
+#: includes/Admin/views/settings.php:158
 msgid "A short box for administrators with up to three things that need you, and messages from Arva SEO when this site is connected. It reads from Arva SEO once in a while in the background and sends nothing new. Each person can also hide it with Screen Options. New installs have it on; sites that update keep it off until you turn it on."
 msgstr ""
 
-#: includes/Admin/views/settings.php:160
+#: includes/Admin/views/settings.php:164
 msgid "Back up this site to Arva SEO"
 msgstr ""
 
-#: includes/Admin/views/settings.php:160
+#: includes/Admin/views/settings.php:164
 msgid "Once a week, this plugin copies the database and the wp-content folder (uploads, themes, plugins) to Arva SEO’s servers, up to 2 GB. Only the latest weekly copy is kept. Needs this site to be connected to Arva SEO. Off until you turn it on."
 msgstr ""
 
-#: includes/Admin/views/settings.php:161
+#: includes/Admin/views/settings.php:165
 msgid "Also back up every day"
 msgstr ""
 
-#: includes/Admin/views/settings.php:161
+#: includes/Admin/views/settings.php:165
 msgid "Keeps the last 7 daily copies. Included with Professional and Business, or from a top-up. Days are only used when a backup is made."
 msgstr ""
 
-#: includes/Admin/views/settings.php:168
+#: includes/Admin/views/settings.php:172
 msgid "Download featured images sent with content"
 msgstr ""
 
-#: includes/Admin/views/settings.php:168
+#: includes/Admin/views/settings.php:172
 msgid "HTTPS only; JPEG, PNG, GIF and WebP only, up to 8 MB."
 msgstr ""
 
-#: includes/Admin/views/settings.php:169
+#: includes/Admin/views/settings.php:173
 msgid "Approved image hosts"
 msgstr ""
 
-#: includes/Admin/views/settings.php:170
+#: includes/Admin/views/settings.php:174
 msgid "One exact host per line, such as images.example.com. Images from any other host are skipped."
 msgstr ""
 
-#: includes/Admin/views/settings.php:179
+#: includes/Admin/views/settings.php:183
 msgid "Website Health checks"
 msgstr ""
 
-#: includes/Admin/views/settings.php:181
+#: includes/Admin/views/settings.php:185
 msgid "Once a day"
 msgstr ""
 
-#: includes/Admin/views/settings.php:182
+#: includes/Admin/views/settings.php:186
 msgid "Twice a day"
 msgstr ""
 
-#: includes/Admin/views/settings.php:185
+#: includes/Admin/views/settings.php:189
 msgid "Scan for security problems every week"
 msgstr ""
 
-#: includes/Admin/views/settings.php:185
+#: includes/Admin/views/settings.php:189
 msgid "The scan runs on this server in small batches and only reports what it finds. You can always run one from Health."
 msgstr ""
 
-#: includes/Admin/views/settings.php:187
+#: includes/Admin/views/settings.php:191
 msgid "Keep the activity log for"
 msgstr ""
 
 #. translators: %d: number of days.
-#: includes/Admin/views/settings.php:193
+#: includes/Admin/views/settings.php:197
 #, php-format
 msgid "%d days"
 msgstr ""
 
-#: includes/Admin/views/settings.php:199
+#: includes/Admin/views/settings.php:203
 msgid "When the plugin is deleted, also delete its settings, logs and delivery records"
 msgstr ""
 
-#: includes/Admin/views/settings.php:199
+#: includes/Admin/views/settings.php:203
 msgid "The connection is always removed and revoked on delete. Posts created from Arva SEO are never deleted. The files made by the PageSpeed fixes are deleted too, after Arva SEO clears the caches it can reach; if you use a cache it can’t clear, clear it yourself first, or those files stay."
 msgstr ""
 
-#: includes/Admin/views/settings.php:208
+#: includes/Admin/views/settings.php:212
 msgid "What leaves this website, and what support can see."
 msgstr ""
 
 #. translators: %s: date and time.
-#: includes/Admin/views/settings.php:218
+#: includes/Admin/views/settings.php:222
 #, php-format
 msgid "Shared with Arva SEO. Last sent %s."
 msgstr ""
 
-#: includes/Admin/views/settings.php:220
+#: includes/Admin/views/settings.php:224
 msgid "Not shared: nothing is sent."
 msgstr ""
 
-#: includes/Admin/views/settings.php:231
+#: includes/Admin/views/settings.php:235
 msgid "See the list"
 msgstr ""
 
-#: includes/Admin/views/settings.php:241
+#: includes/Admin/views/settings.php:245
 msgid "Diagnostics to copy for support (versions, connection state and settings only: no keys, file paths, usernames, emails or content), every field that’s shared, and your choice to share it."
 msgstr ""
 
 #. translators: 1: website name in Arva SEO, 2: workspace name.
-#: includes/Admin/views/settings.php:258
+#: includes/Admin/views/settings.php:262
 #, php-format
 msgid "%1$s, in %2$s"
 msgstr ""
 
 #. translators: %s: date and time.
-#: includes/Admin/views/settings.php:264
+#: includes/Admin/views/settings.php:268
 #, php-format
 msgid "Connected %s. Access renews by itself."
 msgstr ""
 
-#: includes/Admin/views/settings.php:277
+#: includes/Admin/views/settings.php:281
 msgid "Not connected to Arva SEO. The speed fixes work either way."
 msgstr ""
 
@@ -5892,6 +5936,36 @@ msgstr ""
 msgid "The content checksum doesn’t match."
 msgstr ""
 
+#. translators: 1: number of links, 2: person's name.
+#: includes/Content/PageLinks.php:161
+#, php-format
+msgid "Link added inside page text, asked for in Arva SEO by %2$s (%1$d)."
+msgid_plural "Links added inside page text, asked for in Arva SEO by %2$s (%1$d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Content/PageLinks.php:433
+msgid "Links Arva SEO added inside page text were taken out again."
+msgstr ""
+
+#: includes/Content/PageLinks.php:667
+#: includes/Content/PictureDescriptions.php:572
+#: includes/Speed/RemoteFixes.php:198
+msgid "someone on your team"
+msgstr ""
+
+#. translators: 1: number of pictures, 2: person's name.
+#: includes/Content/PictureDescriptions.php:182
+#, php-format
+msgid "Picture description set for %1$d picture, asked for in Arva SEO by %2$s."
+msgid_plural "Picture descriptions set for %1$d pictures, asked for in Arva SEO by %2$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Content/PictureDescriptions.php:310
+msgid "Picture descriptions from Arva SEO were taken off again."
+msgstr ""
+
 #: includes/Content/SeoUpdateService.php:67
 msgid "Ignored an SEO update without valid identifiers."
 msgstr ""
@@ -6797,6 +6871,20 @@ msgstr ""
 msgid "%s, found on other websites"
 msgstr ""
 
+#: includes/Seo/BusinessMarkup.php:195
+msgid "The business details Arva SEO added for Google were taken off."
+msgstr ""
+
+#. translators: %s: SEO plugin name.
+#: includes/Seo/BusinessMarkup.php:230
+#, php-format
+msgid "Business details from Arva SEO were not added: %s already adds them."
+msgstr ""
+
+#: includes/Seo/BusinessMarkup.php:244
+msgid "Business details for Google were added to your pages, asked for in Arva SEO."
+msgstr ""
+
 #. translators: %s: an HTTP status number such as 403.
 #: includes/Seo/Checklist.php:247
 #, php-format
@@ -7109,23 +7197,47 @@ msgstr ""
 msgid "That would make visitors go through more than %d redirects in a row. Point the older redirects straight at the final address instead."
 msgstr ""
 
-#: includes/Settings.php:133
+#: includes/Settings.php:141
 msgid "Publishing settings changed."
 msgstr ""
 
-#: includes/Settings.php:145
+#: includes/Settings.php:153
 msgid "Arva SEO may now update SEO titles and meta descriptions."
 msgstr ""
 
-#: includes/Settings.php:145
+#: includes/Settings.php:153
 msgid "Arva SEO may no longer update SEO titles and meta descriptions."
 msgstr ""
 
-#: includes/Settings.php:155
+#: includes/Settings.php:165
+msgid "Arva SEO may now set picture descriptions (alt text)."
+msgstr ""
+
+#: includes/Settings.php:165
+msgid "Arva SEO may no longer set new picture descriptions (alt text)."
+msgstr ""
+
+#: includes/Settings.php:173
+msgid "Arva SEO may now add approved links between pages inside page text."
+msgstr ""
+
+#: includes/Settings.php:173
+msgid "Arva SEO may no longer add new links between pages inside page text."
+msgstr ""
+
+#: includes/Settings.php:181
+msgid "Arva SEO may now add business details for Google to this site."
+msgstr ""
+
+#: includes/Settings.php:181
+msgid "Arva SEO may no longer add new business details for Google."
+msgstr ""
+
+#: includes/Settings.php:191
 msgid "One-click login from Arva SEO was switched on."
 msgstr ""
 
-#: includes/Settings.php:155
+#: includes/Settings.php:191
 msgid "One-click login from Arva SEO was switched off."
 msgstr ""
 
@@ -8413,10 +8525,6 @@ msgstr ""
 #: includes/Speed/RemoteFixes.php:155
 #, php-format
 msgid "PageSpeed fix “%1$s”: the update goes live for visitors, asked for in Arva SEO by %2$s."
-msgstr ""
-
-#: includes/Speed/RemoteFixes.php:198
-msgid "someone on your team"
 msgstr ""
 
 #. translators: %d: number of fixes being tried.
