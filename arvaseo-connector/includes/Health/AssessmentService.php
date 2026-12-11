@@ -116,8 +116,9 @@ final class AssessmentService {
 	/**
 	 * Each tested page's main image and how it's drawn (img or background), keyed by the page's
 	 * path (Exclusions::path_key); null when Arva SEO didn't send them (before 2026-10-23).
+	 * A background that computers draw from another file has that file as `computer`.
 	 *
-	 * @return array<string, array{image: string, element: string}>|null
+	 * @return array<string, array{image: string, element: string, computer?: string}>|null
 	 */
 	public static function main_images(): ?array {
 		$value = get_option( self::OPTION );
@@ -128,7 +129,7 @@ final class AssessmentService {
 	 * Addresses only, for pages of this site.
 	 *
 	 * @param mixed $raw The assessment's main_images section.
-	 * @return array<string, array{image: string, element: string}>|null
+	 * @return array<string, array{image: string, element: string, computer?: string}>|null
 	 */
 	private static function clean_main_images( $raw ): ?array {
 		if ( ! is_array( $raw ) ) {
@@ -149,6 +150,12 @@ final class AssessmentService {
 					'image'   => $image,
 					'element' => 'background' === ( $item['element'] ?? '' ) ? 'background' : 'img',
 				);
+				// The file computers draw the same background from, when it's another one (a page
+				// builder's phone-sized banner): each is then preloaded on its own screen size.
+				$wide = is_string( $item['computer_image'] ?? null ) && strlen( $item['computer_image'] ) <= 2048 ? esc_url_raw( $item['computer_image'], array( 'http', 'https' ) ) : '';
+				if ( 'background' === $images[ $key ]['element'] && '' !== $wide && $wide !== $image ) {
+					$images[ $key ]['computer'] = $wide;
+				}
 			}
 		}
 		return $images;

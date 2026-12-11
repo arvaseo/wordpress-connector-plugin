@@ -67,6 +67,20 @@ final class Runtime {
 	private static ?string $preload = null;
 
 	/**
+	 * The file computers draw that background from, when it isn't the phone's: each is then
+	 * preloaded on its own screen size, so neither downloads a banner it won't show.
+	 *
+	 * @var string|null
+	 */
+	private static ?string $preload_wide = null;
+
+	/**
+	 * Where "phone" ends for those two preloads: the width most themes and page builders switch
+	 * to their phone layout at, and well above the phone PageSpeed tests with (412px).
+	 */
+	private const PHONE_MAX_WIDTH = 767;
+
+	/**
 	 * Scripts deferred on this page, shown to administrators trying the fix.
 	 *
 	 * @var string[]
@@ -307,6 +321,7 @@ final class Runtime {
 		$main                  = Fixes::applies( 'lcp_image' ) ? self::report_main() : null;
 		self::$report_image    = null !== $main ? self::image_stem( $main['image'] ) : null;
 		self::$preload         = null !== $main && 'background' === $main['element'] ? $main['image'] : null;
+		self::$preload_wide    = null !== self::$preload && is_string( $main['computer'] ?? null ) && $main['computer'] !== self::$preload ? $main['computer'] : null;
 
 		if ( Fixes::applies( 'lcp_image' ) ) {
 			add_filter( 'wp_get_attachment_image_attributes', array( self::class, 'main_image' ), 20, 2 );
@@ -470,7 +485,7 @@ final class Runtime {
 	 * drawn: img, or background (a slider's or page builder's). Arva SEO before 2026-10-23 only
 	 * named the homepage's.
 	 *
-	 * @return array{image: string, element: string}|null
+	 * @return array{image: string, element: string, computer?: string}|null
 	 */
 	private static function report_main(): ?array {
 		$images = \ArvaSEO\Connector\Health\AssessmentService::main_images();
@@ -489,12 +504,19 @@ final class Runtime {
 	}
 
 	/**
-	 * A background main image, fetched first: printed at the top of the head.
+	 * A background main image, fetched first: printed at the top of the head. When computers draw
+	 * it from another file, each file is preloaded only on the screens that show it.
 	 */
 	public static function preload_main_image(): void {
-		if ( null !== self::$preload ) {
-			printf( '<link rel="preload" as="image" href="%s" fetchpriority="high">' . "\n", esc_url( self::$preload ) );
+		if ( null === self::$preload ) {
+			return;
 		}
+		if ( null === self::$preload_wide ) {
+			printf( '<link rel="preload" as="image" href="%s" fetchpriority="high">' . "\n", esc_url( self::$preload ) );
+			return;
+		}
+		printf( '<link rel="preload" as="image" href="%s" media="(max-width: %dpx)" fetchpriority="high">' . "\n", esc_url( self::$preload ), (int) self::PHONE_MAX_WIDTH );
+		printf( '<link rel="preload" as="image" href="%s" media="(min-width: %dpx)" fetchpriority="high">' . "\n", esc_url( self::$preload_wide ), (int) self::PHONE_MAX_WIDTH + 1 );
 	}
 
 	/**

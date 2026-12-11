@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Arva SEO – Speed Booster & Security Scanner 2.20.0\n"
+"Project-Id-Version: Arva SEO – Speed Booster & Security Scanner 2.21.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/arvaseo-connector\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-06T16:27:40+00:00\n"
+"POT-Creation-Date: 2026-12-11T05:33:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: arvaseo-connector\n"
@@ -4411,7 +4411,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/Admin/views/speed.php:512
-#: includes/Speed/Runtime.php:212
+#: includes/Speed/Runtime.php:226
 msgid "Clear every cache now"
 msgstr ""
 
@@ -6871,17 +6871,17 @@ msgstr ""
 msgid "%s, found on other websites"
 msgstr ""
 
-#: includes/Seo/BusinessMarkup.php:195
+#: includes/Seo/BusinessMarkup.php:212
 msgid "The business details Arva SEO added for Google were taken off."
 msgstr ""
 
 #. translators: %s: SEO plugin name.
-#: includes/Seo/BusinessMarkup.php:230
+#: includes/Seo/BusinessMarkup.php:247
 #, php-format
 msgid "Business details from Arva SEO were not added: %s already adds them."
 msgstr ""
 
-#: includes/Seo/BusinessMarkup.php:244
+#: includes/Seo/BusinessMarkup.php:261
 msgid "Business details for Google were added to your pages, asked for in Arva SEO."
 msgstr ""
 
@@ -8528,55 +8528,55 @@ msgid "PageSpeed fix “%1$s”: the update goes live for visitors, asked for in
 msgstr ""
 
 #. translators: %d: number of fixes being tried.
-#: includes/Speed/Runtime.php:187
+#: includes/Speed/Runtime.php:201
 #, php-format
 msgid "Arva SEO: trying %d PageSpeed fix"
 msgid_plural "Arva SEO: trying %d PageSpeed fixes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Speed/Runtime.php:188
+#: includes/Speed/Runtime.php:202
 msgid "Arva SEO: PageSpeed fixes"
 msgstr ""
 
-#: includes/Speed/Runtime.php:191
+#: includes/Speed/Runtime.php:205
 msgid "Only you see the fixes you’re trying while signed in. Visitors see your site as before."
 msgstr ""
 
-#: includes/Speed/Runtime.php:191
+#: includes/Speed/Runtime.php:205
 msgid "PageSpeed fixes are on for your visitors."
 msgstr ""
 
 #. translators: %d: number of fixes with an update to check.
-#: includes/Speed/Runtime.php:200
+#: includes/Speed/Runtime.php:214
 #, php-format
 msgid "Arva SEO: %d update to check"
 msgid_plural "Arva SEO: %d updates to check"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Speed/Runtime.php:202
+#: includes/Speed/Runtime.php:216
 msgid "Your visitors still get the version you checked. While you’re signed in you see the new one: open your important pages, then choose."
 msgstr ""
 
-#: includes/Speed/Runtime.php:231
+#: includes/Speed/Runtime.php:245
 msgid "Clear the page cache"
 msgstr ""
 
 #. translators: %d: number of caches the administrator has to clear.
-#: includes/Speed/Runtime.php:262
+#: includes/Speed/Runtime.php:276
 #, php-format
 msgid "Arva SEO: clear %d cache yourself"
 msgid_plural "Arva SEO: clear %d caches yourself"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Speed/Runtime.php:613
+#: includes/Speed/Runtime.php:635
 msgid "YouTube video"
 msgstr ""
 
 #. translators: %s: the video's title.
-#: includes/Speed/Runtime.php:625
+#: includes/Speed/Runtime.php:647
 #, php-format
 msgid "Play video: %s"
 msgstr ""

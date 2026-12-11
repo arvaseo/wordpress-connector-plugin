@@ -4,7 +4,7 @@ Tags: page cache, webp, malware scanner, core web vitals, seo
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 2.20.0
+Stable tag: 2.21.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -249,6 +249,9 @@ The plugin's admin pages use the Fraunces and Inter fonts, which come with the p
 
 == Upgrade Notice ==
 
+= 2.21.0 =
+Show the main image first now loads the right picture on computers when a page shows a different banner on phones. Nothing is switched on or off by this update.
+
 = 2.20.0 =
 New and off by default: Arva SEO can set picture descriptions, add approved links inside page text and add your business details for Google, each once you allow it in Settings, with undo. Nothing changes on your site until you do.
 
@@ -396,6 +399,11 @@ The plugin is now called Arva SEO – Speed Booster & SEO Connector, and Defer s
 New PageSpeed fixes, each off until you turn it on. Nothing changes on your site by updating.
 
 == Changelog ==
+
+= 2.21.0 =
+* Show the main image first: when a slider or page builder shows a different banner picture on phones and on computers, each screen now loads its own picture first (phones up to 767 pixels wide, computers from 768). Before, computers also loaded the phone's picture first, which they didn't show. This needs a PageSpeed test of the page on a computer in Arva SEO; until then nothing changes.
+* Pictures shown as an image (not a background) already pick the right size for each screen and are unchanged.
+* Nothing is switched on, off or changed in your settings by this update.
 
 = 2.20.0 =
 * New, off until you switch it on in Settings → Picture descriptions: Arva SEO can set the descriptions (alt text) of your pictures after a person approved them in Arva SEO, up to 20 pictures at a time. A picture in the Media Library gets its Alternative Text field filled in. A picture written straight into a page gets its description when the page is built, so nothing in your posts is rewritten. A description anyone wrote after Arva SEO looked at the picture is never replaced, and an empty description marks a picture as decoration.
