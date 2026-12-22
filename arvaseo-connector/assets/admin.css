@@ -65,7 +65,7 @@ body.arvaseo-admin #wpfooter { padding-left: 32px; padding-right: 32px; }
 /* Building blocks. */
 .arvaseo-card { background: var(--a-raised); border: 1px solid var(--a-border); border-radius: 16px; padding: 22px 24px; box-shadow: 0 1px 2px rgb(40 36 24 / 0.04); min-width: 0; }
 .arvaseo-card--ink { background: var(--a-ink); border-color: var(--a-ink); color: #f2f0e8; }
-.arvaseo-card--ink .arvaseo-muted, .arvaseo-card--ink .arvaseo-hint { color: #b9b9b0; }
+.arvaseo-app .arvaseo-card--ink .arvaseo-muted, .arvaseo-app .arvaseo-card--ink .arvaseo-hint { color: #b9b9b0; }
 .arvaseo-app .arvaseo-card--ink .arvaseo-eyebrow { color: var(--a-accent); }
 .arvaseo-app .arvaseo-card--ink a { color: var(--a-accent); }
 .arvaseo-app .arvaseo-eyebrow { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--a-subtle); font-weight: 600; margin: 0 0 6px; }
@@ -124,7 +124,7 @@ body.arvaseo-admin #wpfooter { padding-left: 32px; padding-right: 32px; }
 .arvaseo-checks { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 8px 0 0; padding: 0; border: 0; }
 .arvaseo-checks label, .arvaseo-check { display: flex; gap: 8px; align-items: flex-start; }
 .arvaseo-check + .arvaseo-check { margin-top: 10px; }
-.arvaseo-app .arvaseo-checks input, .arvaseo-app .arvaseo-check input { margin: 2px 0 0; }
+.arvaseo-app .arvaseo-checks input, .arvaseo-app .arvaseo-check input { margin: 2px 0 0; flex: none; }
 
 /* Switches: a real checkbox, drawn as a switch. */
 .arvaseo-toggle { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; position: relative; }

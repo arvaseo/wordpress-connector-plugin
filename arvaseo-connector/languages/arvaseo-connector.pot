@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Arva SEO – Speed Booster & Security Scanner 2.21.0\n"
+"Project-Id-Version: Arva SEO – Speed Booster & Security Scanner 2.21.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/arvaseo-connector\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-11T05:33:18+00:00\n"
+"POT-Creation-Date: 2026-12-22T07:37:51+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: arvaseo-connector\n"
@@ -1134,7 +1134,7 @@ msgid "Open the speed fixes"
 msgstr ""
 
 #: includes/Admin/views/connection.php:75
-msgid "Your first website is free"
+msgid "Connecting is optional"
 msgstr ""
 
 #: includes/Admin/views/connection.php:77
@@ -1176,7 +1176,7 @@ msgstr ""
 #. translators: %s: Arva SEO app host.
 #: includes/Admin/views/connection.php:98
 #, php-format
-msgid "You’ll sign in or create a free account at %s, then come back here. You never enter an Arva SEO password here."
+msgid "You’ll sign in or create an account at %s, then come back here. A new account chooses a plan or a one-time payment there. You never enter an Arva SEO password here."
 msgstr ""
 
 #: includes/Admin/views/connection.php:107
@@ -1188,7 +1188,7 @@ msgid "Press Connect"
 msgstr ""
 
 #: includes/Admin/views/connection.php:109
-msgid "Sign in to Arva SEO, or create a free account."
+msgid "Sign in to Arva SEO, or create an account and choose how to pay."
 msgstr ""
 
 #: includes/Admin/views/connection.php:110
@@ -2723,7 +2723,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/Admin/views/security.php:227
-msgid "Deep scans need a connection to Arva SEO. They’re included on paid plans, and a top-up adds them on any plan."
+msgid "Deep scans need a connection to Arva SEO, and use your Arva SEO plan or credits."
 msgstr ""
 
 #: includes/Admin/views/security.php:229
@@ -2751,7 +2751,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/Admin/views/security.php:244
-msgid "Deep scans are included on paid plans, and a top-up adds them on any plan."
+msgid "No deep scans left for now. They use your Arva SEO plan or credits, and a top-up adds more."
 msgstr ""
 
 #: includes/Admin/views/security.php:256
@@ -4952,7 +4952,7 @@ msgid "Undo: remove the copies"
 msgstr ""
 
 #: includes/Admin/views/speed.php:1151
-msgid "On this server. Connect to Arva SEO to have its servers compress images more strongly (100 a month on the Free plan)."
+msgid "On this server. Connect to Arva SEO to have its servers compress images more strongly. That uses your Arva SEO plan or credits."
 msgstr ""
 
 #: includes/Admin/views/speed.php:1153
@@ -5017,7 +5017,7 @@ msgid "Use Arva SEO’s servers"
 msgstr ""
 
 #: includes/Admin/views/speed.php:1194
-msgid "Each image and its sizes are sent to Arva SEO, compressed more strongly than this server can, sent back and deleted from Arva SEO straight away. Each image counts once against your plan’s monthly image compressions, and only when it gets at least 5% smaller. When none are left, this server carries on."
+msgid "Each image and its sizes are sent to Arva SEO, compressed more strongly than this server can, sent back and deleted from Arva SEO straight away. Each image counts once against your Arva SEO plan or credits, and only when it gets at least 5% smaller. When none are left, this server carries on."
 msgstr ""
 
 #: includes/Admin/views/speed.php:1197
@@ -6010,23 +6010,23 @@ msgstr ""
 msgid "Couldn’t report an SEO update result to Arva SEO; will retry."
 msgstr ""
 
-#: includes/Content/SeoUpdateService.php:303
+#: includes/Content/SeoUpdateService.php:342
 msgid "The update has undocumented or missing fields."
 msgstr ""
 
-#: includes/Content/SeoUpdateService.php:306
+#: includes/Content/SeoUpdateService.php:345
 msgid "This update’s schema version isn’t supported. Update the Arva SEO Connector plugin."
 msgstr ""
 
-#: includes/Content/SeoUpdateService.php:310
+#: includes/Content/SeoUpdateService.php:349
 msgid "This update is for another site, website or workspace."
 msgstr ""
 
-#: includes/Content/SeoUpdateService.php:319
+#: includes/Content/SeoUpdateService.php:358
 msgid "A field in the update isn’t valid."
 msgstr ""
 
-#: includes/Content/SeoUpdateService.php:323
+#: includes/Content/SeoUpdateService.php:362
 msgid "This address isn’t on this WordPress site."
 msgstr ""
 

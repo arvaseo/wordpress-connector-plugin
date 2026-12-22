@@ -1148,7 +1148,7 @@ defined( 'ABSPATH' ) || exit;
 							<p>
 								<?php
 								if ( ! TokenStore::is_connected() ) {
-									esc_html_e( 'On this server. Connect to Arva SEO to have its servers compress images more strongly (100 a month on the Free plan).', 'arvaseo-connector' );
+									esc_html_e( 'On this server. Connect to Arva SEO to have its servers compress images more strongly. That uses your Arva SEO plan or credits.', 'arvaseo-connector' );
 								} elseif ( ! $arvaseo_cmp_cloud ) {
 									esc_html_e( 'On this server. Arva SEO’s servers compress images more strongly once you allow it below.', 'arvaseo-connector' );
 								} elseif ( 'no_allowance' === $arvaseo_cmp['cloud_reason'] && time() < $arvaseo_cmp['cloud_paused_until'] ) {
@@ -1191,7 +1191,7 @@ defined( 'ABSPATH' ) || exit;
 							<?php wp_nonce_field( 'arvaseo_connector_compress' ); ?>
 							<?php if ( TokenStore::is_connected() && null !== PrivacyService::current() ) : ?>
 								<label class="arvaseo-toggle"><input type="checkbox" name="cloud" value="1" <?php checked( $arvaseo_cmp_cloud ); ?> /><span class="arvaseo-switch" aria-hidden="true"></span>
-									<span><strong><?php esc_html_e( 'Use Arva SEO’s servers', 'arvaseo-connector' ); ?></strong><br /><span class="arvaseo-hint"><?php esc_html_e( 'Each image and its sizes are sent to Arva SEO, compressed more strongly than this server can, sent back and deleted from Arva SEO straight away. Each image counts once against your plan’s monthly image compressions, and only when it gets at least 5% smaller. When none are left, this server carries on.', 'arvaseo-connector' ); ?></span></span>
+									<span><strong><?php esc_html_e( 'Use Arva SEO’s servers', 'arvaseo-connector' ); ?></strong><br /><span class="arvaseo-hint"><?php esc_html_e( 'Each image and its sizes are sent to Arva SEO, compressed more strongly than this server can, sent back and deleted from Arva SEO straight away. Each image counts once against your Arva SEO plan or credits, and only when it gets at least 5% smaller. When none are left, this server carries on.', 'arvaseo-connector' ); ?></span></span>
 								</label>
 							<?php elseif ( TokenStore::is_connected() ) : ?>
 								<p class="arvaseo-hint"><?php esc_html_e( 'To use Arva SEO’s servers, share data with Arva SEO first (Settings → Diagnostics and data sharing).', 'arvaseo-connector' ); ?></p>

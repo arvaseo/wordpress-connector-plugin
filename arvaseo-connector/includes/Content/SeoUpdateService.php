@@ -247,6 +247,9 @@ final class SeoUpdateService {
 			$post_id = $front;
 		} else {
 			$post_id = url_to_postid( $url );
+			if ( $post_id <= 0 ) {
+				$post_id = self::listing_page( $url );
+			}
 		}
 		$post = $post_id > 0 ? get_post( $post_id ) : null;
 		if ( ! $post instanceof \WP_Post ) {
@@ -263,6 +266,42 @@ final class SeoUpdateService {
 			'post_id'   => (int) $post->ID,
 			'post_type' => $post->post_type,
 		);
+	}
+
+	/**
+	 * The page behind a list WordPress shows at its address: WooCommerce's shop page and the
+	 * page chosen for blog posts. url_to_postid() finds neither, because WordPress shows a list
+	 * there instead of the page, but Yoast SEO and Rank Math read the title and description from
+	 * the page. Only the first page of the list, without a filter or search in the address.
+	 *
+	 * @param string $url Address.
+	 * @return int The page's ID, or 0.
+	 */
+	private static function listing_page( string $url ): int {
+		if ( '' !== (string) wp_parse_url( $url, PHP_URL_QUERY ) ) {
+			return 0;
+		}
+		$pages = array( (int) get_option( 'page_for_posts' ) );
+		if ( function_exists( 'wc_get_page_id' ) ) {
+			$pages[] = (int) wc_get_page_id( 'shop' ); // -1 when no shop page is chosen.
+		}
+		$path = self::path_of( $url );
+		foreach ( $pages as $id ) {
+			$address = $id > 0 ? get_permalink( $id ) : false;
+			if ( is_string( $address ) && '' === (string) wp_parse_url( $address, PHP_URL_QUERY ) && self::path_of( $address ) === $path ) {
+				return $id;
+			}
+		}
+		return 0;
+	}
+
+	/**
+	 * An address's path, so two ways of writing the same address compare equal.
+	 *
+	 * @param string $url Address.
+	 */
+	private static function path_of( string $url ): string {
+		return trim( rawurldecode( (string) wp_parse_url( $url, PHP_URL_PATH ) ), '/' );
 	}
 
 	/**

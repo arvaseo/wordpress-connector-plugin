@@ -4,7 +4,7 @@ Tags: page cache, webp, malware scanner, core web vitals, seo
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 2.21.0
+Stable tag: 2.21.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ Page caching, WebP and image compression, a malware and security scanner, Core W
 
 Make your WordPress site faster, safer and easier to find. **Arva SEO – Speed Booster & Security Scanner** caches your pages, converts images to WebP and compresses them, scans your files for known malware and security problems, and fixes the PageSpeed and Core Web Vitals problems Google reports, one switch at a time. It also checks your basic SEO, shows which missing pages visitors ask for so you can redirect them, and, if you use no SEO plugin, lets you write SEO titles and descriptions.
 
-Page caching, WebP and local image compression, the security scan, the SEO checklist, the broken-address log, redirects and SEO titles all work without an Arva SEO account. Anything that changes what visitors get starts off, and turning it off puts your pages back. A few features (optimized CSS, cloud image compression and deep scans) need a connection to Arva SEO and use the allowances of your plan; connecting is optional.
+Page caching, WebP and local image compression, the security scan, the SEO checklist, the broken-address log, redirects and SEO titles all work without an Arva SEO account. Anything that changes what visitors get starts off, and turning it off puts your pages back. A few features (optimized CSS, cloud image compression and deep scans) need a connection to Arva SEO, a paid service, and use your plan or credits there; connecting is optional.
 
 = PageSpeed fixes you control =
 
@@ -32,7 +32,7 @@ Arva SEO → Speed explains each fix and the PageSpeed (Lighthouse) problems it 
 * **YouTube facades:** show a preview image and load the player when someone presses play.
 * **Browser caching and compression:** checked .htaccess rules for Apache and LiteSpeed, with backups and rollback if the site does not respond normally. Other servers can use the suggested rules.
 * **WordPress extras:** choose whether to remove emoji scripts, embed discovery, visitor Dashicons, jQuery Migrate or unneeded block styles.
-* **Image optimization:** make WebP copies of new or existing uploads while keeping originals. Compress existing Media Library JPEG, PNG and supported WebP images in background batches, or select images with bulk actions. See saved bytes and restore originals when backups were kept. WebP compression is local; optional consented cloud compression sends JPEG/PNG images to Arva SEO and uses your image allowance only when it makes an image smaller.
+* **Image optimization:** make WebP copies of new or existing uploads while keeping originals. Compress existing Media Library JPEG, PNG and supported WebP images in background batches, or select images with bulk actions. See saved bytes and restore originals when backups were kept. WebP compression is local; optional consented cloud compression sends JPEG/PNG images to Arva SEO and uses your Arva SEO plan or credits only when it makes an image smaller.
 
 Use page, script, plugin and element exclusions to leave sensitive parts of your site alone. Defer/delay and CSS delivery leave shop pages alone by default. Turning delivery fixes off restores their normal behavior; image changes have their own restore controls. Theme source files and post content are not rewritten by delivery fixes. Keep backups and test menus, forms, booking flows and checkout before enabling changes for everyone.
 
@@ -58,7 +58,7 @@ Results explain the finding and suggested action. Nothing is repaired automatica
 
 Connected sites can receive updated security patterns, known-malware fingerprints, vulnerability findings from Wordfence Intelligence and optional alerts. Sharing scan evidence requires separate consent. A scan detects known signs of trouble; it cannot prove a site is clean and does not replace a firewall, backups, updates or professional cleanup.
 
-Optional deep scans need separate administrator consent and are started individually. Code files not matched to official copies are sent to Arva SEO for malware checks and deleted when the scan finishes. Configuration secrets, logs, database exports, backups and media are excluded. Deep scans use the service's applicable allowance.
+Optional deep scans need separate administrator consent and are started individually. Code files not matched to official copies are sent to Arva SEO for malware checks and deleted when the scan finishes. Configuration secrets, logs, database exports, backups and media are excluded. Deep scans use your Arva SEO plan or credits.
 
 = SEO checklist (no account needed) =
 
@@ -148,7 +148,7 @@ Yes, in Arva SEO → Speed → Leave things alone:
 
 = Can it make critical CSS or remove unused CSS? =
 
-Yes, from 1.6.0, when the site is connected: Load styles faster and Remove unused CSS. Arva SEO loads one page of each type (homepage, page, post, product, category and so on) on its servers, as a phone and as a computer, and sends back each stylesheet's critical and used CSS. Each page type uses one page optimization of your plan (Free 50 a month, more on paid plans, and an add-on of 15,000). A stylesheet whose contents change makes a new page type; clearing your cache costs nothing. When the month's page optimizations run out, page types whose styles haven't changed keep their optimized CSS and the others load their normal stylesheets, never out-of-date CSS.
+Yes, from 1.6.0, when the site is connected: Load styles faster and Remove unused CSS. Arva SEO loads one page of each type (homepage, page, post, product, category and so on) on its servers, as a phone and as a computer, and sends back each stylesheet's critical and used CSS. Each page type uses one page optimization from your Arva SEO plan or credits. A stylesheet whose contents change makes a new page type; clearing your cache costs nothing. When none are left, page types whose styles haven't changed keep their optimized CSS and the others load their normal stylesheets, never out-of-date CSS.
 
 = Can my agency switch the fixes from Arva SEO? =
 
@@ -196,7 +196,9 @@ Credentials are removed from this site and revoked at Arva SEO, scheduled syncs 
 
 = Is it free? =
 
-The connector works with every Arva SEO plan, including Free.
+The plugin is free. Page caching, WebP and image compression on your own server, the security scan, the SEO checklist, redirects and most speed fixes work without an Arva SEO account.
+
+Connecting to Arva SEO is optional. Arva SEO is a paid service with monthly plans and a one-time option: https://arvaseo.com/pricing/
 
 = What happens when I delete the plugin? =
 
@@ -248,6 +250,9 @@ The plugin's admin pages use the Fraunces and Inter fonts, which come with the p
 7. Health → Security: the latest security scan, what it found, why it matters and what to do.
 
 == Upgrade Notice ==
+
+= 2.21.1 =
+Titles and descriptions you approve in Arva SEO now also reach the WooCommerce shop page and the blog page. Nothing is switched on or off by this update.
 
 = 2.21.0 =
 Show the main image first now loads the right picture on computers when a page shows a different banner on phones. Nothing is switched on or off by this update.
@@ -399,6 +404,12 @@ The plugin is now called Arva SEO – Speed Booster & SEO Connector, and Defer s
 New PageSpeed fixes, each off until you turn it on. Nothing changes on your site by updating.
 
 == Changelog ==
+
+= 2.21.1 =
+* Fixed: a Google title or description approved in Arva SEO for the WooCommerce shop page, or for the page that lists your blog posts, was refused because the page couldn't be found. It now arrives, with Undo as before. Later pages of the list and filtered or searched lists stay unchanged.
+* Clearer wording about what is free and what needs an Arva SEO plan or credits, on the Connect, Speed and Health screens and in this readme.
+* The small text on the dark Connect card is easier to read, and its tick boxes keep their shape on phones.
+* Nothing is switched on, off or changed on your website by this update.
 
 = 2.21.0 =
 * Show the main image first: when a slider or page builder shows a different banner picture on phones and on computers, each screen now loads its own picture first (phones up to 767 pixels wide, computers from 768). Before, computers also loaded the phone's picture first, which they didn't show. This needs a PageSpeed test of the page on a computer in Arva SEO; until then nothing changes.

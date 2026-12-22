@@ -72,7 +72,7 @@ defined( 'ABSPATH' ) || exit;
 	</section>
 
 	<section class="arvaseo-card arvaseo-card--ink" id="arvaseo-connect" aria-labelledby="arvaseo-connect-heading">
-		<div class="arvaseo-row"><?php echo AdminController::badge( 'lime', __( 'Your first website is free', 'arvaseo-connector' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- badge() escapes. ?></div>
+		<div class="arvaseo-row"><?php echo AdminController::badge( 'lime', __( 'Connecting is optional', 'arvaseo-connector' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- badge() escapes. ?></div>
 		<h2 class="arvaseo-h2-serif" id="arvaseo-connect-heading"><?php echo $arvaseo_reconnect ? esc_html__( 'Reconnect to Arva SEO', 'arvaseo-connector' ) : esc_html__( 'Connect to Arva SEO', 'arvaseo-connector' ); ?></h2>
 		<p class="arvaseo-muted" style="margin: 8px 0 0"><?php esc_html_e( 'The AI-powered SEO workspace for business owners.', 'arvaseo-connector' ); ?></p>
 		<ul class="arvaseo-ticks">
@@ -95,7 +95,7 @@ defined( 'ABSPATH' ) || exit;
 				<span class="arvaseo-hint">
 					<?php
 					/* translators: %s: Arva SEO app host. */
-					printf( esc_html__( 'You’ll sign in or create a free account at %s, then come back here. You never enter an Arva SEO password here.', 'arvaseo-connector' ), esc_html( (string) wp_parse_url( Config::app_url(), PHP_URL_HOST ) ) );
+					printf( esc_html__( 'You’ll sign in or create an account at %s, then come back here. A new account chooses a plan or a one-time payment there. You never enter an Arva SEO password here.', 'arvaseo-connector' ), esc_html( (string) wp_parse_url( Config::app_url(), PHP_URL_HOST ) ) );
 					?>
 				</span>
 			</div>
@@ -106,7 +106,7 @@ defined( 'ABSPATH' ) || exit;
 <section class="arvaseo-card" style="margin-top: 16px" aria-labelledby="arvaseo-how-heading">
 	<p class="arvaseo-eyebrow" id="arvaseo-how-heading"><?php esc_html_e( 'How connecting works', 'arvaseo-connector' ); ?></p>
 	<div class="arvaseo-steps">
-		<div class="arvaseo-step"><div class="arvaseo-step-n">1</div><h3><?php esc_html_e( 'Press Connect', 'arvaseo-connector' ); ?></h3><p><?php esc_html_e( 'Sign in to Arva SEO, or create a free account.', 'arvaseo-connector' ); ?></p></div>
+		<div class="arvaseo-step"><div class="arvaseo-step-n">1</div><h3><?php esc_html_e( 'Press Connect', 'arvaseo-connector' ); ?></h3><p><?php esc_html_e( 'Sign in to Arva SEO, or create an account and choose how to pay.', 'arvaseo-connector' ); ?></p></div>
 		<div class="arvaseo-step"><div class="arvaseo-step-n">2</div><h3><?php esc_html_e( 'Choose this website', 'arvaseo-connector' ); ?></h3><p><?php esc_html_e( 'Pick the website this WordPress site belongs to. You can change what Arva SEO may do any time in Settings.', 'arvaseo-connector' ); ?></p></div>
 		<div class="arvaseo-step"><div class="arvaseo-step-n">3</div><h3><?php esc_html_e( 'Come back here', 'arvaseo-connector' ); ?></h3><p><?php esc_html_e( 'Content arrives as drafts until you allow more. Nothing is published without you.', 'arvaseo-connector' ); ?></p></div>
 	</div>

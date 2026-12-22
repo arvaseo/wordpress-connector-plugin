@@ -224,7 +224,7 @@ defined( 'ABSPATH' ) || exit;
 			<p class="arvaseo-hint" style="margin-top: 10px">
 				<?php
 				if ( ! TokenStore::is_connected() ) {
-					esc_html_e( 'Deep scans need a connection to Arva SEO. They’re included on paid plans, and a top-up adds them on any plan.', 'arvaseo-connector' );
+					esc_html_e( 'Deep scans need a connection to Arva SEO, and use your Arva SEO plan or credits.', 'arvaseo-connector' );
 				} elseif ( null === PrivacyService::security_consent() ) {
 					esc_html_e( 'Deep scans send their results the same way as the security scan, so share the scan’s results first.', 'arvaseo-connector' );
 				} elseif ( null !== $arvaseo_left ) {
@@ -241,7 +241,7 @@ defined( 'ABSPATH' ) || exit;
 						/* translators: %d: deep scans in top-ups. */
 						echo esc_html( sprintf( _n( '%d deep scan left in top-ups.', '%d deep scans left in top-ups.', $arvaseo_left['packs'], 'arvaseo-connector' ), $arvaseo_left['packs'] ) );
 					} else {
-						esc_html_e( 'Deep scans are included on paid plans, and a top-up adds them on any plan.', 'arvaseo-connector' );
+						esc_html_e( 'No deep scans left for now. They use your Arva SEO plan or credits, and a top-up adds more.', 'arvaseo-connector' );
 					}
 				}
 				?>
